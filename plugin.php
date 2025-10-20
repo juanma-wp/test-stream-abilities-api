@@ -32,12 +32,6 @@ function my_plugin_register_site_info_ability()
         'label' => __('Get Site Information', 'my-plugin'),
         'description' => __('Retrieves basic information about the WordPress site including name, description, and URL.', 'my-plugin'),
         'category' => 'site-information',
-        //'input_schema' => array(),
-        // 'input_schema' => array(
-        //     'type' => 'array',
-        //     'items' => array(),
-        //     'maxItems' => 0
-        // ),
         'output_schema' => array(
             'type' => 'object',
             'properties' => array(
@@ -70,7 +64,11 @@ function my_plugin_register_site_info_ability()
                 'readonly' => true,
                 'destructive' => false
             ),
-            'show_in_rest' => true
+            'show_in_rest' => true,
+            'mcp' => array(
+                'public' => true,  // Expose via MCP
+                'type' => 'tool'   // Mark as tool for MCP
+            )
         ),
     ));
 }
@@ -83,25 +81,6 @@ function my_plugin_get_siteinfo()
         'url' => home_url()
     );
 }
-add_action('mcp_adapter_init', function ($adapter) {
-    error_log('Creating MCP server...');
-    $adapter->create_server(
-        'my-server-id',                    // Unique server identifier
-        'my-namespace',                    // REST API namespace
-        'mcp',                            // REST API route
-        'My MCP Server',                  // Server name
-        'Description of my server',       // Server description
-        'v1.0.0',                        // Server version
-        [                                 // Transport methods
-            \WP\MCP\Transport\Http\RestTransport::class,
-        ],
-        \WP\MCP\Infrastructure\ErrorHandling\ErrorLogMcpErrorHandler::class, // Error handler
-        \WP\MCP\Infrastructure\Observability\NullMcpObservabilityHandler::class, // Observability handler
-        ['my-plugin/get-site-info'],         // Abilities to expose as tools
-        [],                              // Resources (optional)
-        []                               // Prompts (optional)
-    );
-});
 
 
 function example_enqueue_admin_assets()
