@@ -22,7 +22,7 @@ if (typeof wp !== 'undefined' && wp.abilities) {
 
             // Execute our custom ability
             // Pass null instead of {} for abilities with no input
-            const {name, description, url} = await executeAbility("my-plugin/get-site-info", {});
+            const {name, description, url} = await executeAbility("my-plugin/get-site-info");
             console.log("Site:", name);
             console.log("Description:", description);
             console.log("URL:", url);

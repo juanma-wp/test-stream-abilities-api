@@ -32,11 +32,12 @@ function my_plugin_register_site_info_ability()
         'label' => __('Get Site Information', 'my-plugin'),
         'description' => __('Retrieves basic information about the WordPress site including name, description, and URL.', 'my-plugin'),
         'category' => 'site-information',
-        'input_schema' => array(
-            'type' => 'object',
-            'properties' => array(),
-            'additionalProperties' => false
-        ),
+        //'input_schema' => array(),
+        // 'input_schema' => array(
+        //     'type' => 'array',
+        //     'items' => array(),
+        //     'maxItems' => 0
+        // ),
         'output_schema' => array(
             'type' => 'object',
             'properties' => array(
@@ -55,7 +56,7 @@ function my_plugin_register_site_info_ability()
                 )
             )
         ),
-        'execute_callback' => function ($input) {
+        'execute_callback' => function () {
             return array(
                 'name' => get_bloginfo('name'),
                 'description' => get_bloginfo('description'),
@@ -108,7 +109,7 @@ function example_enqueue_admin_assets()
     $site_info_ability = wp_get_ability('my-plugin/get-site-info');
 
     if ($site_info_ability) {
-        $site_info = $site_info_ability->execute(array());
+        $site_info = $site_info_ability->execute();
         error_log(print_r($site_info, true));
     } else {
         error_log('Site info ability not found');
